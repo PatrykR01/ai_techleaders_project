@@ -19,9 +19,19 @@ it's almost certainly an app-level decision.
 {YYYY-MM-DD}-{slug}.md
 Example: 2026-03-01-inventory-module.md
 
+The date is the spec's authoring date; it never changes, even if implementation spans multiple sessions or the spec is later moved to `implemented/` or `archive/`.
+
+## Subfolders
+
+- `implemented/` — specs whose implementation has fully landed (all phases closed, acceptance criteria met). Move the file here as-is, keeping its original filename; do not re-date it.
+- `archive/` — specs that were superseded, abandoned, or replaced before (or without) implementation. Move the file here as-is, keeping its original filename.
+
+A spec in the root of `.ai/specs/` is active (`Draft` or `Ready for implementation`, implementation in progress or not yet started). Move it to `implemented/` or `archive/` only once its status is final.
+
 ## Workflow
 
 1. Route every new application, multi-module feature, or non-trivial business slice through `om-spec-writing` and `.ai/guides/spec-delivery.md`.
 2. After invoking the skill, create the skeleton from `SPEC-000-template.md`; keep it `Draft` while blocking questions or incomplete contracts remain.
 3. Set `Ready for implementation` only after the final compliance report and requirement traceability pass and the user approves implementation.
-4. Implement through `om-implement-spec` (interactive local) or `om-auto-implement-spec` (whole-spec PR), one dependency-ordered phase at a time; update the Changelog, acceptance evidence, and phase state as work lands. Local delivery confirms its phase-derived plan before coding and ends with the stable `Spec:` reference without implying PR automation.
+4. Implement through `om-implement-spec` (interactive local) or `om-auto-implement-spec` (whole-spec PR), one dependency-ordered phase at a time; update the Changelog, acceptance evidence, and phase state as work lands. Local delivery confirms its phase-derived plan before coding and ends with the stable `Spec:` reference without implying PR automation. Track session-by-session progress in the matching `.ai/runs/{YYYY-MM-DD}-{slug}.md` task journal (see `.ai/runs/README.md`).
+5. Once implementation is fully complete, move the spec file into `implemented/`. If a spec is superseded or abandoned, move it into `archive/` instead and note why at the top of the file.

@@ -14,6 +14,7 @@ Route first; never probe unmatched context.
 
 - Route all axes; missing context: `yarn mercato agentic:init --update-harness`.
 - Lessons: scan `.ai/lessons.md` tags; open/update one matching record + row.
+- Runs: first commit of a task creates `.ai/runs/{YYYY-MM-DD}-{slug}.md` (header: goals, spec link, `Status: in-progress`); every subsequent commit appends a 2-5 line entry to the same file in that commit, never a new file or an edit to earlier entries. See `.ai/runs/README.md`; flip to `Status: done` only when the task is actually complete.
 - App code: `src/modules/<id>/`; framework context only for named gaps.
 - Derive trusted `tenantId` + `organizationId` and fail closed. Only an installed contract may use system scope (`organizationId: null`).
 - Use commands/`makeCrudRoute`/`CrudForm`/`DataTable`, DI/events/UMES; effects stay post-commit.
@@ -130,6 +131,11 @@ Load `.ai/guides/modules/<id>/index.md` only for a targeted installed module/hos
 ## Working Sequence
 
 1. Route, then implement the smallest complete slice through real call sites.
-2. Discovery change: run `yarn generate`; then the smallest gate/integration paths.
+2. Plan before coding when the work spans several steps/files/seams but has no spec: list steps, touched files, and how each step gets checked; build it in one pass. When something unexpected comes up, such as a failed assumption or a growing diff, stop and update the plan rather than patching around the problem.
+3. Discovery change: run `yarn generate`; then the smallest gate/integration paths.
+4. Verify before claiming done: run the gate commands that cover the change and exercise the changed behavior (test, API call, or browser). Report the commands and results, including failures. Unverified work is reported as unverified.
+5. Prefer the clean fix: if a fix is a workaround, redo it at the right seam. Given a failing test, CI log, or bug report, find the root cause and fix it without asking for the approach.
+6. After a user correction, record it before moving on: a durable rule goes in the matching lesson record + catalog row (see Always); a hard boundary goes in this file; a routing or context miss goes through `om-evolve-harness`. Keep it short and generalized, without duplicating existing entries.
+7. Use subagents for independent, bounded exploration or parallel work, so the main context stays clean. Give each one a narrow brief and its own worktree when it writes.
 
 Precedence: root→BC→installed `AGENTS.md`→facts; stop on skew/conflict; never guess.
