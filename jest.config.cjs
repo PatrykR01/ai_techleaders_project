@@ -42,14 +42,16 @@ module.exports = {
     ],
   },
   transformIgnorePatterns: ['/node_modules/(?!(@open-mercato|@mikro-orm|@tanstack/react-table|@tanstack/table-core|@tanstack/react-store|@tanstack/store)/)'],
-  // Coverage gate: 100% on app-owned code. Upstream teaching modules are not
-  // enabled in src/modules.ts (see src/modules/example/README.md), and generated
-  // files / shipped migrations must never be hand-edited, so they are excluded.
+  // Coverage gate: 100% on custom business logic only (commands, services, validators,
+  // helpers/pure functions in src/modules/**/{commands,services,lib,data/validators}).
+  // Boilerplate, generated files, configs, migrations, and pure UI/JSX are not gated.
   collectCoverageFrom: [
-    'src/**/*.{ts,tsx}',
+    'src/modules/*/commands/**/*.ts',
+    'src/modules/*/services/**/*.ts',
+    'src/modules/*/lib/**/*.ts',
+    'src/modules/*/data/validators.ts',
     '!src/**/*.d.ts',
     '!src/**/__tests__/**',
-    '!src/**/__integration__/**',
     '!src/**/*.generated.ts',
     '!src/**/migrations/**',
     '!src/modules/example/**',

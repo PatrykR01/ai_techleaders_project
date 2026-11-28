@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: yarn
+      - run: corepack enable
       - run: yarn install --immutable
       - run: yarn generate
       - run: yarn lint
@@ -43,7 +43,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: yarn
+      - run: corepack enable
       - run: yarn install --immutable
       - run: yarn generate
       # jest.config.cjs enforces a 100% global coverage threshold; the job fails below it.
@@ -64,7 +64,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: yarn
+      - run: corepack enable
       - run: yarn install --immutable
       - uses: actions/cache@v4
         with:
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: yarn
+      - run: corepack enable
       - run: yarn install --immutable
       # Pinned; bump deliberately. Chrome for Testing is downloaded by `agent-browser install`.
       - name: Install agent-browser

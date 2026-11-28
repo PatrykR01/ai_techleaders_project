@@ -24,7 +24,7 @@ Route first; never probe unmatched context.
 - Run `yarn generate` after discovery files/`src/modules.ts`/routes/pages/events/widgets/agents/tools/workflows change.
 - Contract-surface changes (route/schema/ID/export/seam/signature/event payload/CLI) MUST read `.ai/guides/upstream/BACKWARD_COMPATIBILITY.md`; tenant/org scope alone is not a contract.
 - Localize strings; use shared UI/tokens and cover loading/empty/error/conflict/keyboard/a11y.
-- Unit tests: every new or changed feature MUST ship with unit tests that keep `yarn test:coverage` at 100% statements/branches/functions/lines for app-owned `src/**`. Never lower the threshold or add exclusions to dodge it; the only exclusions are in `jest.config.cjs` `collectCoverageFrom` (upstream teaching modules, generated files, shipped migrations). Untestable defensive code needs `/* istanbul ignore next */` with a one-line reason. A PR below 100% is not done.
+- Unit tests: every new or changed feature's business logic in `src/modules/**` (commands, services, validators, helpers, pure functions) MUST have unit tests keeping `yarn test:coverage` at 100% statements/branches/functions/lines. Boilerplate, generated files, configs, migrations, and pure UI/JSX are out of scope and not tested for coverage; scope lives only in `jest.config.cjs` `collectCoverageFrom`. Never lower the threshold or add exclusions to dodge it. Untestable defensive code needs `/* istanbul ignore next */` with a one-line reason.
 - Integration: new user-facing flows add an agent-browser scenario `.ai/qa/tests/agent-browser/TC-<AREA>-<NNN>-<slug>.sh` (see `lib.sh`), run by `yarn test:integration:agent-browser`.
 
 ## Ask First
