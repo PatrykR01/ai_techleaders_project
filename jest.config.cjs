@@ -32,11 +32,35 @@ module.exports = {
           esModuleInterop: true,
           allowJs: true,
           isolatedModules: true,
+          // Entities declare explicit `type` on every column, so reflected `design:type`
+          // metadata is unused; emitting it adds unreachable `: Object` fallback branches
+          // that make 100% branch coverage impossible.
+          emitDecoratorMetadata: false,
         },
         diagnostics: false,
       },
     ],
   },
   transformIgnorePatterns: ['/node_modules/(?!(@open-mercato|@mikro-orm|@tanstack/react-table|@tanstack/table-core|@tanstack/react-store|@tanstack/store)/)'],
+  // Coverage gate: 100% on app-owned code. Upstream teaching modules are not
+  // enabled in src/modules.ts (see src/modules/example/README.md), and generated
+  // files / shipped migrations must never be hand-edited, so they are excluded.
+  collectCoverageFrom: [
+    'src/**/*.{ts,tsx}',
+    '!src/**/*.d.ts',
+    '!src/**/__tests__/**',
+    '!src/**/__integration__/**',
+    '!src/**/*.generated.ts',
+    '!src/**/migrations/**',
+    '!src/modules/example/**',
+    '!src/modules/example_customers_sync/**',
+    '!src/modules/agent_examples/**',
+    '!src/modules/ratelimit_probe/**',
+  ],
+  coverageDirectory: '<rootDir>/coverage',
+  coverageReporters: ['text-summary', 'json-summary', 'lcov'],
+  coverageThreshold: {
+    global: { statements: 100, branches: 100, functions: 100, lines: 100 },
+  },
   testPathIgnorePatterns: ['/node_modules/', '/.next/', '/.mercato/', '/.ai/qa/'],
 }

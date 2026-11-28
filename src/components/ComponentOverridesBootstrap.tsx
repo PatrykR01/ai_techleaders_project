@@ -38,6 +38,7 @@ function loadOverrides(): Promise<LoadedOverrides> {
     return { overrides: finalEntries.flatMap((entry) => entry.componentOverrides ?? []) }
   })()
   const retryable = pending.catch((err) => {
+    /* istanbul ignore else -- defensive: only this promise can occupy the slot until it settles */
     if (overridePromise === retryable) overridePromise = null
     throw err
   })
@@ -69,7 +70,7 @@ function DeferredOverrides({
       return
     }
     let active = true
-    void (pending ?? loadOverrides()).then((result) => {
+    void (pending ?? /* istanbul ignore next -- `pending` is always set whenever an effect can run (browser only) */ loadOverrides()).then((result) => {
       if (active) setLoaded(result)
     }).catch((err) => {
       logger.error('Failed to load component overrides', { err })

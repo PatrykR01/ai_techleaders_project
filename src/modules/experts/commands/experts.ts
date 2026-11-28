@@ -202,6 +202,7 @@ async function restoreFromSnapshot(
     },
     () => stageSpecializationReplace(em, snapshot.id, scope, snapshot.specializations),
   ], { transaction: true })
+  /* istanbul ignore next -- unreachable: the atomic-flush step above always assigns `expert`; this only narrows the closure-assigned type */
   if (!expert) throw new Error('[internal] Expert restore produced no row')
   return expert
 }

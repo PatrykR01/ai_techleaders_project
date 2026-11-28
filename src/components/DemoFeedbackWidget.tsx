@@ -20,12 +20,14 @@ const SUPPRESS_COOKIE = 'om_feedback_suppress'
 const SHOWN_TODAY_COOKIE = 'om_feedback_shown'
 
 function getCookie(name: string): string | null {
+  /* istanbul ignore next -- SSR guard: only called from effects, which never run on the server */
   if (typeof document === 'undefined') return null
   const match = document.cookie.split(';').map((e) => e.trim()).find((e) => e.startsWith(`${name}=`))
   return match ? match.split('=').slice(1).join('=') : null
 }
 
 function setCookie(name: string, value: string, days: number) {
+  /* istanbul ignore next -- SSR guard: only called from effects and handlers, which never run on the server */
   if (typeof document === 'undefined') return
   document.cookie = `${name}=${value}; path=/; max-age=${days * 86400}; SameSite=Lax`
 }
@@ -52,6 +54,7 @@ const OVERLAY_SURFACE_SELECTOR = [
 ].join(', ')
 
 function isOverlaySurfaceOpen(): boolean {
+  /* istanbul ignore next -- SSR guard: only called from effects, which never run on the server */
   if (typeof document === 'undefined') return false
   return document.querySelector(OVERLAY_SURFACE_SELECTOR) !== null
 }

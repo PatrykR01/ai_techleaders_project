@@ -24,6 +24,8 @@ Route first; never probe unmatched context.
 - Run `yarn generate` after discovery files/`src/modules.ts`/routes/pages/events/widgets/agents/tools/workflows change.
 - Contract-surface changes (route/schema/ID/export/seam/signature/event payload/CLI) MUST read `.ai/guides/upstream/BACKWARD_COMPATIBILITY.md`; tenant/org scope alone is not a contract.
 - Localize strings; use shared UI/tokens and cover loading/empty/error/conflict/keyboard/a11y.
+- Unit tests: every new or changed feature MUST ship with unit tests that keep `yarn test:coverage` at 100% statements/branches/functions/lines for app-owned `src/**`. Never lower the threshold or add exclusions to dodge it; the only exclusions are in `jest.config.cjs` `collectCoverageFrom` (upstream teaching modules, generated files, shipped migrations). Untestable defensive code needs `/* istanbul ignore next */` with a one-line reason. A PR below 100% is not done.
+- Integration: new user-facing flows add an agent-browser scenario `.ai/qa/tests/agent-browser/TC-<AREA>-<NNN>-<slug>.sh` (see `lib.sh`), run by `yarn test:integration:agent-browser`.
 
 ## Ask First
 
@@ -39,7 +41,7 @@ Route first; never probe unmatched context.
 
 ## Validation
 
-Broad: `yarn generate && yarn typecheck && yarn lint && yarn ds:check && yarn test && yarn build`; integration: `yarn test:integration:ephemeral`. Never migrate to validate.
+Broad: `yarn generate && yarn typecheck && yarn lint && yarn ds:check && yarn test:coverage && yarn build`; integration: `yarn test:integration:agent-browser` (testcontainers PostgreSQL + agent-browser; the platform `yarn test:integration:ephemeral` is not usable while `customers` is disabled). GitHub Actions `.github/workflows/ci.yml` runs lint, unit coverage, build, and integration on every PR; keep it green. Never migrate to validate.
 
 ## Three-Axis Context Assembler
 

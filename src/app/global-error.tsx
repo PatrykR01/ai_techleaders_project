@@ -41,9 +41,10 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
   }, [error])
 
   useEffect(() => {
-    if (typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean') {
+    if (/* istanbul ignore next -- effects only run in the browser */ typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean') {
       setIsOffline(!navigator.onLine)
     }
+    /* istanbul ignore next -- effects only run in the browser, where `window` always exists */
     if (typeof window === 'undefined') return
     const handleOnline = () => {
       setIsOffline(false)

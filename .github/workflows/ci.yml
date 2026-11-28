@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '24'
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  lint:
+    name: Lint & typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn generate
+      - run: yarn lint
+      - run: yarn typecheck
+      - run: yarn ds:check
+      - run: yarn i18n:check-hardcoded
+
+  unit:
+    name: Unit tests (100% coverage)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
+      - run: yarn install --immutable
+      - run: yarn generate
+      # jest.config.cjs enforces a 100% global coverage threshold; the job fails below it.
+      - run: yarn test:coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 7
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
+      - run: yarn install --immutable
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ hashFiles('src/**') }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-
+      # `yarn build` runs `yarn generate` first.
+      - run: yarn build
+        env:
+          JWT_SECRET: ci-build-only-secret-not-used-at-runtime-0123456789
+
+  integration:
+    name: Integration (testcontainers + agent-browser)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: yarn
+      - run: yarn install --immutable
+      # Pinned; bump deliberately. Chrome for Testing is downloaded by `agent-browser install`.
+      - name: Install agent-browser
+        run: |
+          npm install -g agent-browser@0.45.0
+          agent-browser install --with-deps
+          agent-browser doctor --json
+      # Docker is preinstalled on ubuntu-latest; testcontainers starts a throw-away PostgreSQL.
+      - name: Run integration scenarios
+        run: yarn test:integration:agent-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-artifacts
+          path: .ai/qa/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

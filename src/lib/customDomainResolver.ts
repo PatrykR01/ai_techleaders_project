@@ -27,7 +27,7 @@ type ResolveAllResponse =
     }
   | { ok: false; error: string }
 
-function readInternalAppOrigin(): string | null {
+function readInternalAppOrigin(): string {
   const candidates = [
     process.env.INTERNAL_APP_ORIGIN,
     process.env.NEXT_INTERNAL_APP_ORIGIN,
@@ -73,7 +73,7 @@ export type CustomDomainRouter = {
 }
 
 export function createCustomDomainRouter(deps: CustomDomainRouterDeps = {}): CustomDomainRouter {
-  const origin = (deps.origin ?? readInternalAppOrigin())?.replace(/\/$/, '') ?? null
+  const origin = (deps.origin ?? readInternalAppOrigin()).replace(/\/$/, '')
   const secret = deps.secret ?? readResolveSecret()
   const timeoutMs = deps.fetchTimeoutMs ?? DEFAULT_FETCH_TIMEOUT_MS
   const fetcher = deps.fetchImpl ?? fetch
@@ -172,7 +172,7 @@ export function ensureWarmUp(): Promise<unknown> {
     sharedWarmUpPromise = router.warmUp().then((result) => {
       if ('error' in result && result.primed === 0) {
         console.warn(`[custom-domain] warm-up skipped: ${result.error}`)
-      } else if ('primed' in result) {
+      } else {
         console.info(`[custom-domain] warm-up primed ${result.primed} domain(s)`)
       }
       return result

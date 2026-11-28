@@ -6,7 +6,7 @@ import { loadI18nModules } from '@/.mercato/generated/modules.i18n.loaders.gener
 
 function registerLoadedLocaleModules(
   localeModules: Module[],
-  registrar: typeof registerModules = registerModules,
+  registrar: typeof registerModules,
 ): void {
   if (localeModules.length > 0) registrar(localeModules)
 }

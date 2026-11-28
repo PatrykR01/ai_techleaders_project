@@ -20,7 +20,7 @@ interface RoleTileProps {
   disabledMessage?: ReactNode
 }
 
-function RoleTile({
+export function RoleTile({
   icon,
   title,
   description,

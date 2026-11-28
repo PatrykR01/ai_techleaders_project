@@ -99,7 +99,7 @@ export function createHealthcheckHandler(
             ? entry.result.reason instanceof Error
               ? entry.result.reason.message
               : String(entry.result.reason)
-            : 'unknown',
+            : /* istanbul ignore next -- `failed` only holds rejected results */ 'unknown',
         })
       }
     } catch (error: unknown) {

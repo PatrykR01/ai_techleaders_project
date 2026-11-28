@@ -132,7 +132,7 @@ export default async function StartPage() {
           <div className="text-sm font-medium mb-3">{t('app.page.activeModules.title', 'Active Modules')}</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[200px] overflow-y-auto pr-2">
             {modules.map((m) => {
-              const counts = routeCountsByModule.get(m.id) ?? { frontend: 0, backend: 0, api: 0 }
+              const counts = routeCountsByModule.get(m.id) ?? /* istanbul ignore next -- every module id is seeded into the map above */ { frontend: 0, backend: 0, api: 0 }
               const fe = counts.frontend
               const be = counts.backend
               const api = counts.api

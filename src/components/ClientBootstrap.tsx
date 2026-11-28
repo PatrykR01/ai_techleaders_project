@@ -74,6 +74,7 @@ export function ensureModuleOverridesApplied(): Promise<void> {
     // Non-fatal but retryable, mirroring loadRegistryGroup below: caching the
     // rejected promise would pin the browser to unfiltered registries for the rest
     // of the session after a single transient chunk-load failure.
+    /* istanbul ignore else -- defensive: only this promise can occupy the slot until it settles */
     if (moduleOverridesPromise === promise) moduleOverridesPromise = null
     logger.error('Failed to apply module overrides on the client; registries stay unfiltered', { err })
   })

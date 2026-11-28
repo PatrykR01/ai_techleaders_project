@@ -11,12 +11,14 @@ const DEMO_NOTICE_COOKIE = 'om_demo_notice_ack'
 const COOKIE_NOTICE_COOKIE = 'om_cookie_notice_ack'
 
 function getCookie(name: string): string | null {
+  /* istanbul ignore next -- SSR guard: only called from an effect, which never runs on the server */
   if (typeof document === 'undefined') return null
   const match = document.cookie.split(';').map((entry) => entry.trim()).find((entry) => entry.startsWith(`${name}=`))
   return match ? match.split('=').slice(1).join('=') : null
 }
 
 function setCookie(name: string, value: string, days = 365) {
+  /* istanbul ignore next -- SSR guard: only called from click handlers, which never run on the server */
   if (typeof document === 'undefined') return
   const maxAge = days * 24 * 60 * 60
   document.cookie = `${name}=${value}; path=/; max-age=${maxAge}; SameSite=Lax`

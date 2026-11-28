@@ -67,6 +67,7 @@ type MobileMoreItem = {
 function MobileMoreMenu({ items }: { items: MobileMoreItem[] }) {
   const t = useT()
   const [open, setOpen] = React.useState(false)
+  /* istanbul ignore next -- defensive: the only caller always includes the settings item */
   if (items.length === 0) return null
   return (
     <Popover open={open} onOpenChange={setOpen}>
