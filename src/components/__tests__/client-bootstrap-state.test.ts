@@ -54,7 +54,7 @@ async function load() {
   const { prerender } = require('react-dom/static') as typeof import('react-dom/static')
   const mod = require('../ClientBootstrap') as typeof import('../ClientBootstrap')
   const render = async (profile: import('../ClientBootstrap').ClientBootstrapProfile) => {
-    const { prelude } = await prerender(React.createElement(mod.ClientBootstrapProvider, { profile }, React.createElement('p', null, 'child')))
+    const { prelude } = await prerender(React.createElement(mod.ClientBootstrapProvider, { profile } as never, React.createElement('p', null, 'child')))
     return new Response(prelude).text()
   }
   return { mod, render }
