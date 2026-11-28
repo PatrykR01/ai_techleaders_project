@@ -48,3 +48,7 @@ if (enterpriseModulesEnabled && enterpriseAgentsEnabled) {
   // orchestrator SDK, so it is only enabled alongside it.
   enabledModules.push({ id: 'agent_examples', from: '@app' })
 }
+
+// PCC Porada CRM Overlay modules (spec: .ai/specs/2026-11-28-pcc-porada-crm-mvp.md)
+enabledModules.push({ id: 'b2g_clients', from: '@app' })
+enabledModules.push({ id: 'experts', from: '@app' })
