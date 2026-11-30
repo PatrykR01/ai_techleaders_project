@@ -1,6 +1,9 @@
 {
   "version": 1,
   "baseBranch": "auto",
+  "browser": {
+    "provider": "agent-browser"
+  },
   "tracker": "github",
   "validation": {
     "commands": [
@@ -8,8 +11,10 @@
       "yarn typecheck",
       "yarn lint",
       "yarn ds:check",
-      "yarn test",
-      "yarn build"
+      "yarn i18n:check-hardcoded",
+      "yarn test:coverage",
+      "yarn build",
+      "yarn test:integration:agent-browser"
     ]
   },
   "labels": {
@@ -59,6 +64,8 @@
     "analysis": ".ai/analysis",
     "specs": ".ai/specs",
     "scripts": ".ai/scripts",
-    "qa": ".ai/qa"
+    "qa": ".ai/qa",
+    "dataModel": ".ai/data-model",
+    "prototypes": ".ai/prototypes"
   }
 }
