@@ -78,7 +78,7 @@ describe('NotificationBellWrapper', () => {
 
 describe('isContactWidgetHidden', () => {
   beforeEach(() => window.localStorage.clear())
-  afterEach(() => jest.restoreAllMocks())
+  afterEach(() => { jest.restoreAllMocks() })
 
   it('is false without a stored flag', () => {
     expect(isContactWidgetHidden()).toBe(false)
@@ -103,7 +103,7 @@ describe('AppProviders', () => {
   const props = { locale: 'en', dict: {}, localeLocked: false, supportedLocales: ['en'], demoModeEnabled: true } as never
 
   it('nests the providers around the page and shows the notice bars when enabled', () => {
-    const { getByTestId, queryByTestId } = render(<AppProviders {...(props as object)} noticeBarsEnabled><p>page</p></AppProviders>)
+    const { getByTestId, queryByTestId } = render(<AppProviders {...(props as any)} noticeBarsEnabled><p>page</p></AppProviders>)
     expect(getByTestId('bootstrap').getAttribute('data-profile')).toBe('profile:/backend/x')
     expect(getByTestId('overrides').getAttribute('data-profile')).toBe('profile:/backend/x')
     expect(getByTestId('footer')).toBeTruthy()
@@ -114,7 +114,7 @@ describe('AppProviders', () => {
   })
 
   it('omits the notice bars when disabled', () => {
-    const { queryByTestId } = render(<AppProviders {...(props as object)} noticeBarsEnabled={false}><p>page</p></AppProviders>)
+    const { queryByTestId } = render(<AppProviders {...(props as any)} noticeBarsEnabled={false}><p>page</p></AppProviders>)
     expect(queryByTestId('notice')).toBeNull()
   })
 })

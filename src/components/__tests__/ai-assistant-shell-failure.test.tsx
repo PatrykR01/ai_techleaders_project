@@ -9,7 +9,7 @@ jest.mock('@open-mercato/ai-assistant/frontend', () => {
 
 import { AiAssistantShellIntegration } from '../AiAssistantShellIntegration'
 
-afterEach(() => jest.restoreAllMocks())
+afterEach(() => { jest.restoreAllMocks() })
 
 describe('AiAssistantShellIntegration load failure', () => {
   it('logs the error and falls back to rendering the children unwrapped', async () => {

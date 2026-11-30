@@ -18,7 +18,7 @@ const h = {
   replacement: null as any,
 }
 const registerManifests = jest.fn()
-const createRequestContainer = jest.fn(async () => ({ resolve: () => ({ userHasAllFeatures: async (...a: unknown[]) => { h.userHasAllArgs = a; return h.userHasAll } }) }))
+const createRequestContainer = jest.fn(async () => ({ resolve: () => ({ userHasAllFeatures: async (...a: unknown[]) => { (h as any).userHasAllArgs = a; return h.userHasAll } }) }))
 ;(h as any).userHasAllArgs = null
 const bootstrap = jest.fn()
 const middlewareSpy = jest.fn<(input: any) => Promise<string | null>>(async () => h.middleware)

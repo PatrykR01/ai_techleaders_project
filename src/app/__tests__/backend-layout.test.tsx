@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 const h: Record<string, any> = {}
 
 jest.mock('next/headers', () => ({
-  cookies: async () => ({ get: (name: string) => (name === 'om_sidebar_collapsed' ? h.collapsed : undefined), toString: () => 'cookie-header' }),
+  cookies: async () => ({ get: (name: string) => (name === 'om_sidebar_collapsed' ? h.collapsed : undefined), toString: (): string => 'cookie-header' }),
   headers: async () => ({ get: () => h.nextUrl }),
 }))
 jest.mock('@/.mercato/generated/backend-route-metadata.generated', () => ({

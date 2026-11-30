@@ -30,7 +30,7 @@ import { RoleTile, StartPageContent } from '../StartPageContent'
 beforeEach(() => {
   document.cookie = 'start_page_dismissed=; path=/; max-age=0'
 })
-afterEach(() => jest.restoreAllMocks())
+afterEach(() => { jest.restoreAllMocks() })
 
 describe('StartPageContent', () => {
   it('shows the three role logins, the API resources and the base URL', () => {

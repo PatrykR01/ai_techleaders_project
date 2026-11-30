@@ -45,11 +45,11 @@ describe('createHealthcheckHandler', () => {
   beforeEach(() => {
     log = logger()
   })
-  afterEach(() => jest.useRealTimers())
+  afterEach(() => { jest.useRealTimers() })
 
   it('reports ok when the database and the cache respond', async () => {
-    const has = jest.fn(async () => true)
-    const result = await run({ createContainer: (async () => makeContainer({ cache: { has } })) as never, logger: log })
+    const has = jest.fn(async (_key: string) => true)
+    const result = await run({ createContainer: (async () => makeContainer({ cache: { has: has as never } })) as never, logger: log })
     expect(result).toEqual({ status: 200, body: { status: 'ok', ts: NOW.toISOString() } })
     expect(has).toHaveBeenCalledWith('__open_mercato_healthcheck__')
     expect(log.error).not.toHaveBeenCalled()
